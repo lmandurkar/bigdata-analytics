@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Data Analytics Interactive Teaching Suite</title>
+    <!-- Google Fonts: Outfit for titles/body, Fira Code for data schemas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Main Dashboard Container -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>BigData<span>Suite</span></h1>
+                    <p>Faculty Presentation Tool</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="mapreduce">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="9" rx="1"/>
+                            <rect x="14" y="3" width="7" height="5" rx="1"/>
+                            <rect x="14" y="12" width="7" height="9" rx="1"/>
+                            <rect x="3" y="16" width="7" height="5" rx="1"/>
+                        </svg>
+                    </span>
+                    <span class="nav-label">MapReduce Flow</span>
+                </button>
+                <button class="nav-item" data-target="hdfs">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                            <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+                        </svg>
+                    </span>
+                    <span class="nav-label">HDFS Distribution</span>
+                </button>
+                <button class="nav-item" data-target="stream">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 17l6-6 4 4 10-10"/>
+                            <path d="M18 5h4v4"/>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Stream (Lambda/Kappa)</span>
+                </button>
+                <button class="nav-item" data-target="hashing">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/>
+                            <path d="M12 2a15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0 4 10"/>
+                            <path d="M2 12h20"/>
+                        </svg>
+                    </span>
+                    <span class="nav-label">Consistent Hashing</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <!-- Faculty Action Controls in Sidebar -->
+            <div class="sidebar-controls">
+                <h3>Faculty Toolkit</h3>
+                <button id="toggle-guide-btn" class="sidebar-action-btn active">
+                    <span class="btn-icon">📋</span>
+                    <span>Lesson Guide Panel</span>
+                </button>
+                <button id="toggle-whiteboard-btn" class="sidebar-action-btn">
+                    <span class="btn-icon">✏️</span>
+                    <span>Whiteboard Overlay</span>
+                </button>
+            </div>
+
+            <!-- Quick Presets Dropdown -->
+            <div class="sidebar-presets">
+                <label for="preset-select">Interactive Presets</label>
+                <select id="preset-select">
+                    <option value="" disabled selected>Select a lecture preset...</option>
+                    <!-- MapReduce Presets -->
+                    <optgroup label="MapReduce">
+                        <option value="mr-wordcount">Word Count (Basic)</option>
+                        <option value="mr-logs">Web Log Analysis (Large)</option>
+                    </optgroup>
+                    <!-- HDFS Presets -->
+                    <optgroup label="HDFS Clustering">
+                        <option value="hdfs-replicate">3-Block Distribution (Repl=3)</option>
+                        <option value="hdfs-failure">DataNode 3 Crash (Self-Healing)</option>
+                    </optgroup>
+                    <!-- Stream Processing Presets -->
+                    <optgroup label="Stream Pipelines">
+                        <option value="stream-lambda">Lambda Arch: Batch Bottleneck</option>
+                        <option value="stream-burst">Kappa Arch: Traffic Spike</option>
+                    </optgroup>
+                    <!-- Hashing Presets -->
+                    <optgroup label="Consistent Hashing">
+                        <option value="hash-imbalance">Simple Hashing Hotspots</option>
+                        <option value="hash-elastic">Elastic Scaling (Node Addition)</option>
+                    </optgroup>
+                </select>
+            </div>
+            
+            <footer class="sidebar-footer">
+                <p>Designed for Big Data Educators</p>
+                <p class="footer-version">v1.2.0</p>
+            </footer>
+        </aside>
+
+        <!-- Main Workspace Viewport -->
+        <main class="main-viewport">
+            
+            <!-- Global Info Header -->
+            <header class="workspace-header">
+                <div class="header-title-area">
+                    <h2 id="current-module-title">MapReduce Workflow Simulator</h2>
+                    <p id="current-module-desc">Visualize split, map, shuffle, and reduce steps running on a virtual computing cluster.</p>
+                </div>
+                <!-- Drawing Overlay Toolbar (Only shown when whiteboard is active) -->
+                <div id="whiteboard-toolbar" class="whiteboard-toolbar hidden">
+                    <div class="tool-group">
+                        <span class="tool-label">Color:</span>
+                        <button class="color-dot active" data-color="#ff4444" style="background-color: #ff4444;"></button>
+                        <button class="color-dot" data-color="#ffcc00" style="background-color: #ffcc00;"></button>
+                        <button class="color-dot" data-color="#00ffff" style="background-color: #00ffff;"></button>
+                        <button class="color-dot" data-color="#ffffff" style="background-color: #ffffff;"></button>
+                    </div>
+                    <div class="tool-group">
+                        <span class="tool-label">Brush:</span>
+                        <select id="brush-size">
+                            <option value="2">Thin</option>
+                            <option value="4" selected>Medium</option>
+                            <option value="8">Thick</option>
+                        </select>
+                    </div>
+                    <button id="clear-whiteboard-btn" class="tool-btn-danger">Clear Draw</button>
+                </div>
+            </header>
+
+            <!-- Interactive Viewport Wrapper -->
+            <div class="canvas-wrapper">
+                
+                <!-- Whiteboard Overlay Canvas -->
+                <canvas id="whiteboard-canvas" class="hidden-canvas"></canvas>
+
+                <!-- 1. MapReduce Module View -->
+                <section id="module-mapreduce" class="module-view active">
+                    <div class="mapreduce-grid">
+                        
+                        <!-- Configuration Side Drawer -->
+                        <div class="control-panel glass">
+                            <h3>Parameters</h3>
+                            
+                            <div class="control-group">
+                                <label for="mr-input-text">Input Dataset (Sentences):</label>
+                                <textarea id="mr-input-text" rows="5">big data is big news
+data science is great
+mapreduce makes big data easy</textarea>
+                            </div>
+
+                            <div class="control-grid-2">
+                                <div class="control-group">
+                                    <label for="mr-mappers">Mappers:</label>
+                                    <input type="number" id="mr-mappers" min="2" max="5" value="3">
+                                </div>
+                                <div class="control-group">
+                                    <label for="mr-reducers">Reducers:</label>
+                                    <input type="number" id="mr-reducers" min="1" max="3" value="2">
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="mr-speed">Sim Speed:</label>
+                                <div class="slider-container">
+                                    <input type="range" id="mr-speed" min="200" max="2500" value="1000" step="100">
+                                    <span id="mr-speed-value" class="slider-badge">1.0s</span>
+                                </div>
+                            </div>
+
+                            <div class="action-btn-row">
+                                <button id="mr-reset-btn" class="btn btn-secondary">Reset</button>
+                                <button id="mr-play-btn" class="btn btn-primary">Run Sim</button>
+                            </div>
+                        </div>
+
+                        <!-- Main Visualization Stage -->
+                        <div class="visualizer-stage glass" id="mr-stage">
+                            <!-- Visual elements will be rendered here via SVG/DOM nodes -->
+                            <div class="stage-placeholder-alert">
+                                Setup your parameters and click "Run Sim" to start the MapReduce workflow visualization.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. HDFS Module View -->
+                <section id="module-hdfs" class="module-view">
+                    <div class="hdfs-grid">
+                        
+                        <!-- HDFS Parameter Controls -->
+                        <div class="control-panel glass">
+                            <h3>HDFS Configuration</h3>
+                            
+                            <div class="control-group">
+                                <label for="hdfs-file-size">Logical File Size:</label>
+                                <select id="hdfs-file-size">
+                                    <option value="128">128 MB (2 Blocks of 64MB)</option>
+                                    <option value="256" selected>256 MB (4 Blocks of 64MB)</option>
+                                    <option value="384">384 MB (6 Blocks of 64MB)</option>
+                                    <option value="512">512 MB (8 Blocks of 64MB)</option>
+                                </select>
+                            </div>
+
+                            <div class="control-grid-2">
+                                <div class="control-group">
+                                    <label for="hdfs-block-size">Block Size:</label>
+                                    <select id="hdfs-block-size">
+                                        <option value="64" selected>64 MB</option>
+                                        <option value="128">128 MB</option>
+                                    </select>
+                                </div>
+                                <div class="control-group">
+                                    <label for="hdfs-replication">Replication:</label>
+                                    <select id="hdfs-replication">
+                                        <option value="1">1x (None)</option>
+                                        <option value="2">2x</option>
+                                        <option value="3" selected>3x (Default)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="control-divider"></div>
+
+                            <div class="node-health-status">
+                                <h4>DataNode Health Status</h4>
+                                <div class="node-control-card" data-node="1">
+                                    <span>DataNode 1 (Rack A)</span>
+                                    <button class="node-kill-btn text-danger" id="kill-dn-1">Crash Node</button>
+                                </div>
+                                <div class="node-control-card" data-node="2">
+                                    <span>DataNode 2 (Rack A)</span>
+                                    <button class="node-kill-btn text-danger" id="kill-dn-2">Crash Node</button>
+                                </div>
+                                <div class="node-control-card" data-node="3">
+                                    <span>DataNode 3 (Rack B)</span>
+                                    <button class="node-kill-btn text-danger" id="kill-dn-3">Crash Node</button>
+                                </div>
+                                <div class="node-control-card" data-node="4">
+                                    <span>DataNode 4 (Rack B)</span>
+                                    <button class="node-kill-btn text-danger" id="kill-dn-4">Crash Node</button>
+                                </div>
+                            </div>
+
+                            <div class="action-btn-row">
+                                <button id="hdfs-reset-btn" class="btn btn-secondary">Reset Cluster</button>
+                                <button id="hdfs-distribute-btn" class="btn btn-primary">Distribute File</button>
+                            </div>
+                        </div>
+
+                        <!-- Main HDFS cluster dashboard -->
+                        <div class="visualizer-stage glass" id="hdfs-stage">
+                            <!-- NameNode Metadata, Active Racks, and DataNode Grid -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Stream Module View -->
+                <section id="module-stream" class="module-view">
+                    <div class="stream-grid">
+                        
+                        <!-- Control panel -->
+                        <div class="control-panel glass">
+                            <h3>Streaming Pipeline</h3>
+                            
+                            <div class="control-group">
+                                <label for="stream-arch">Architecture Model:</label>
+                                <select id="stream-arch">
+                                    <option value="comparison" selected>Lambda vs Kappa Comparison</option>
+                                    <option value="lambda">Lambda Architecture Only</option>
+                                    <option value="kappa">Kappa Architecture Only</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="stream-flow-rate">Ingestion Flow Rate:</label>
+                                <div class="slider-container">
+                                    <input type="range" id="stream-flow-rate" min="5" max="60" value="15" step="5">
+                                    <span id="stream-flow-badge" class="slider-badge">15 msg/s</span>
+                                </div>
+                            </div>
+
+                            <div class="control-divider"></div>
+
+                            <div class="simulation-events">
+                                <h4>Interactive Trigger</h4>
+                                <button id="btn-burst-traffic" class="btn btn-warning full-width mb-2">⚡ Inject 50-Message traffic burst</button>
+                                <p class="help-text">Injects sudden surge to show queuing, real-time latency spikes, and storage sync times.</p>
+                            </div>
+
+                            <div class="action-btn-row">
+                                <button id="stream-reset-btn" class="btn btn-secondary">Reset Engine</button>
+                                <button id="stream-play-btn" class="btn btn-primary">Start Stream</button>
+                            </div>
+                        </div>
+
+                        <!-- Visualization Stage -->
+                        <div class="visualizer-stage glass" id="stream-stage">
+                            <!-- Ingestion pipeline, Speed layer, Batch layer, logs, serving DBs -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Hashing Module View -->
+                <section id="module-hashing" class="module-view">
+                    <div class="hashing-grid">
+                        
+                        <!-- Control Panel -->
+                        <div class="control-panel glass">
+                            <h3>Consistent Hashing Ring</h3>
+                            
+                            <div class="control-group">
+                                <label for="hash-new-key">Add Custom Data Key:</label>
+                                <div class="input-append">
+                                    <input type="text" id="hash-new-key" placeholder="e.g. user_98213">
+                                    <button id="btn-hash-add-key" class="btn btn-primary">+</button>
+                                </div>
+                            </div>
+
+                            <div class="control-divider"></div>
+
+                            <div class="active-servers-panel">
+                                <h4>Active Server Nodes</h4>
+                                <div id="hashing-server-list" class="server-status-list">
+                                    <!-- Populated dynamically -->
+                                </div>
+                                <button id="btn-hash-add-node" class="btn btn-secondary full-width mt-2">+ Add Server Node</button>
+                            </div>
+
+                            <div class="control-divider"></div>
+
+                            <div class="hash-options">
+                                <h4>Hashing Option</h4>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="hash-vnodes" checked> Use Virtual Nodes (vNodes)
+                                    <span class="checkmark"></span>
+                                </label>
+                                <p class="help-text">Distributes keys evenly across physical servers using multiple hashes per node.</p>
+                            </div>
+
+                            <div class="action-btn-row">
+                                <button id="hash-reset-btn" class="btn btn-secondary">Reset Ring</button>
+                                <button id="hash-populate-btn" class="btn btn-primary">Autopopulate Keys</button>
+                            </div>
+                        </div>
+
+                        <!-- Ring visualization stage -->
+                        <div class="visualizer-stage glass" id="hashing-stage">
+                            <!-- Circle hash ring, Nodes, and Keys mapping paths -->
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Global Timeline / Stepping Controls Bar -->
+            <footer class="timeline-controls-bar glass">
+                <div class="playback-controls">
+                    <button id="global-step-prev" class="control-icon-btn" title="Step Back">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="19 20 9 12 19 4 19 20"/>
+                            <line x1="5" y1="19" x2="5" y2="5"/>
+                        </svg>
+                    </button>
+                    <button id="global-play-pause" class="control-icon-btn main-play-btn" title="Play / Pause">
+                        <svg id="play-svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        <svg id="pause-svg" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                            <rect x="6" y="4" width="4" height="16"/>
+                            <rect x="14" y="4" width="4" height="16"/>
+                        </svg>
+                    </button>
+                    <button id="global-step-next" class="control-icon-btn" title="Step Forward">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 4 15 12 5 20 5 4"/>
+                            <line x1="19" y1="5" x2="19" y2="19"/>
+                        </svg>
+                    </button>
+                    <button id="global-reset" class="control-icon-btn" title="Reset Simulation">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 4v6h-6"/>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="simulation-progress-indicator">
+                    <span class="indicator-label">Simulation State:</span>
+                    <span id="sim-status-badge" class="badge">Idle</span>
+                    <span id="sim-step-badge" class="badge-secondary">Step 0/0</span>
+                </div>
+
+                <div class="simulation-description-card">
+                    <p id="timeline-instruction">Configure variables in the left sidebar and click Play to start the simulation flow.</p>
+                </div>
+            </footer>
+        </main>
+
+        <!-- Toggleable Lecture Slide Deck Panel (Faculty Assistant Drawer) -->
+        <aside class="faculty-guide-drawer" id="faculty-guide-drawer">
+            <div class="drawer-header">
+                <h2>Presenter Slide Deck & cues</h2>
+                <button id="close-guide-drawer-btn" class="close-drawer-btn">&times;</button>
+            </div>
+            
+            <div class="drawer-body">
+                <!-- Navigation within slides -->
+                <div class="slide-nav">
+                    <button id="prev-slide-btn" class="slide-nav-btn">&larr; Prev</button>
+                    <span id="slide-number">Slide 1 / 5</span>
+                    <button id="next-slide-btn" class="slide-nav-btn">Next &rarr;</button>
+                </div>
+
+                <!-- Active Slide Content Area -->
+                <div class="slide-content" id="slide-content-area">
+                    <!-- Dynamic slide content will be written here -->
+                </div>
+
+                <div class="drawer-section">
+                    <h3>Teaching Demonstration Actions</h3>
+                    <div id="slide-interactive-actions" class="action-buttons-stack">
+                        <!-- Custom context-sensitive buttons depending on the slide -->
+                    </div>
+                </div>
+
+                <div class="drawer-section">
+                    <h3>Classroom Discussion Questions</h3>
+                    <div id="slide-discussion-prompts" class="discussion-prompts-list">
+                        <!-- Questions mapped to current slide -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Custom tooltip component -->
+    <div id="custom-tooltip" class="custom-tooltip hidden"></div>
+
+    <!-- Sequential script loading to support offline file:// protocol execution -->
+    <script src="faculty-guide.js"></script>
+    <script src="mapreduce.js"></script>
+    <script src="hdfs.js"></script>
+    <script src="stream.js"></script>
+    <script src="hashing.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
